@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Как работает Vue</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <div class="container pt-5" id="app">
+      <div class="card center">
+        <h1>План по изучению Vue.js</h1>
+        <p>{{description[currentIndex]}}</p>
+        <div
+          style="display: flex; justify-content: space-between; width: 100%"
+          class="buttons"
+        >
+          <p v-for="(item, index) in buttonsName" :key="index">
+            <button
+              :class="{primary: index <= currentIndex}"
+              @click="chooseTheme(index)"
+              class="btn"
+            >
+              {{index+1}}</button
+            >{{item}}
+          </p>
+        </div>
+        <div v-if="finished" class="pagination">
+          <button
+            :disabled="currentIndex === 0"
+            @click="buttonDown"
+            class="btn"
+          >
+            Назад
+          </button>
+          <button @click="buttonUp" class="btn">
+            {{currentIndex === description.length-1 ? "Закончить" : "Вперед"}}
+          </button>
+        </div>
+        <button @click="restart" v-else class="btn">Заново</button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
